@@ -40,6 +40,7 @@ const ProductCaseCard = ({ c, onOpen }: Props) => {
           ))}
         </ul>
         <p className="pc-summary">{c.summary}</p>
+        {c.id === "district" && <a className="pc-more" href="/district">Try the café experience →</a>}
         <button
           type="button"
           className="pc-more"

@@ -11,9 +11,9 @@ const CareerExplorer = () => {
       <div className="section-head" data-reveal>
         <p className="eyebrow">Experience</p>
         <h2 className="section-title" id="experience-title">
-          Every role, <em>and what I shipped in it.</em>
+          Experience, <em>scope and outcomes.</em>
         </h2>
-        <p className="section-intro">Open any role to see what I owned and the numbers behind it.</p>
+        <p className="section-intro">Select a role to see its scope, responsibilities and measured results.</p>
       </div>
 
       <ol className="tl">
@@ -55,14 +55,16 @@ const CareerExplorer = () => {
                   <div className="tl-more-inner">
                     <p className="tl-context">{r.context}</p>
 
-                    <ul className="tl-metrics" aria-label="Key numbers">
-                      {r.metrics.map((m) => (
-                        <li key={m.label}>
-                          <span className="metric-value tl-metric-value">{m.value}</span>
-                          <span className="tl-metric-label">{m.label}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    {r.metrics.length > 0 && (
+                      <ul className="tl-metrics" aria-label="Key numbers">
+                        {r.metrics.map((m) => (
+                          <li key={m.label}>
+                            <span className="metric-value tl-metric-value">{m.value}</span>
+                            <span className="tl-metric-label">{m.label}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
                     {r.groups.map((g) => (
                       <section className="tl-group" key={g.title}>

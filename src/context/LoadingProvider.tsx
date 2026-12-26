@@ -27,6 +27,7 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
   // The 3D scene is gone, so progress now follows what the hero needs:
   // web fonts and the portrait. A short ramp keeps the loader from flashing.
   useEffect(() => {
+    if (!isLoading) return;
     let ready = false;
     const start = performance.now();
     const portrait = new Promise<void>((res) => {
@@ -43,7 +44,7 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
       setLoading((p) => (target > p ? Math.min(target, p + 4) : p));
     }, 40);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [isLoading]);
 
   return (
     <LoadingContext.Provider value={value as LoadingType}>

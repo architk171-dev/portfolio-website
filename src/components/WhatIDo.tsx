@@ -23,7 +23,7 @@ const WhatIDo = () => (
         <h2 className="title" id="what-title">
           What I <em>do.</em>
         </h2>
-        <p className="what-note">Two lanes I keep sharp: <em>shipping product end to end</em>, and <em>using data and AI</em> to move the numbers.</p>
+        <p className="what-note">Two areas of focus: <em>end-to-end product delivery</em> and <em>data- and AI-driven growth</em>.</p>
       </div>
       <div className="what-list">
         {areas.map((a) => (

@@ -82,6 +82,7 @@ const useDust = (
 
 const Landing = () => {
   const portrait = useRef<HTMLDivElement>(null);
+  const cadetFrame = useRef<HTMLIFrameElement>(null);
   const dustRef = useRef<HTMLCanvasElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const boost = useRef(1);
@@ -115,6 +116,11 @@ const Landing = () => {
     if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = portrait.current;
     if (!el) return;
+    const frame = cadetFrame.current;
+    if (frame) {
+      const bounds = frame.getBoundingClientRect();
+      frame.contentWindow?.postMessage({ type: "cadet-look", x: e.clientX - bounds.left, y: e.clientY - bounds.top }, window.location.origin);
+    }
     const r = el.getBoundingClientRect();
     const x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
     const y = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
@@ -123,7 +129,7 @@ const Landing = () => {
   };
 
   return (
-    <section className="landing-section" id="home" aria-labelledby="hero-name" onPointerMove={onMove} ref={sectionRef}>
+    <section className="landing-section" id="home" aria-labelledby="hero-name" onPointerMove={onMove} onPointerLeave={() => cadetFrame.current?.contentWindow?.postMessage({ type: "cadet-rest" }, window.location.origin)} ref={sectionRef}>
       <canvas className="hero-dust" ref={dustRef} aria-hidden="true" />
       <div className="landing-container" id="landingDiv">
         <div className="hero">
@@ -132,11 +138,13 @@ const Landing = () => {
             Archit Kumar
           </h1>
           <p className="hero-role">
-            Product Manager <span>&amp; Builder</span>
+            Builder <span>&amp; Operator</span>
           </p>
           <p className="hero-summary">
-            3+ years owning payments, growth and AI-led products at INDmoney
-            and FarMart, from discovery to GTM.
+            I take problems from diagnosis to launch. 3+ years building and
+            scaling products at INDmoney and FarMart through AI-led automation
+            and cross-functional execution, with first-hand P&amp;L ownership
+            from running a café.
           </p>
           <div className="hero-ctas">
             <a className="btn btn-primary" href="#experience">
@@ -167,11 +175,6 @@ const Landing = () => {
               <MdOutlineEmail aria-hidden="true" />
             </a>
           </div>
-          <p className="hero-proof">
-            <span>FarMart</span>
-            <span>INDmoney</span>
-            <span>Freecharge</span>
-          </p>
         </div>
         <div className="hero-portrait" ref={portrait}>
           <svg className="hero-spark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
@@ -186,7 +189,7 @@ const Landing = () => {
               <path d="M32 48 L18 62" />
             </g>
           </svg>
-          <img src="/images/archit-pixar.webp" alt="Pixar-style portrait of Archit Kumar" width="1100" height="1143" decoding="async" />
+          <iframe ref={cadetFrame} title="Cadet Skyranger interactive portrait" src="/skyranger/index.html" style={{ position: "relative", width: "100%", height: "100%", border: 0, background: "transparent", colorScheme: "dark" }} />
         </div>
       </div>
     </section>

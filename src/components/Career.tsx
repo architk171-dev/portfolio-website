@@ -21,6 +21,18 @@ const education = [
 
 const achievements = [
   {
+    stat: "₹1.5L",
+    badge: "Winner",
+    title: "Masters' Union VIP pre-seed round",
+    detail: "Won the pre-seed round and a ₹1.5L cash prize for Jelì, a D2C health-supplements brand.",
+  },
+  {
+    stat: "₹25K",
+    badge: "Winner",
+    title: "Masters' Union Dropshipping Challenge",
+    detail: "Won the dropshipping challenge with Vibe Check and a ₹25,000 cash prize.",
+  },
+  {
     stat: "₹50K",
     badge: "2nd runner-up",
     title: "IIT Roorkee E-Summit Case Competition",

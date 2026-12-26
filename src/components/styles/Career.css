@@ -16,7 +16,7 @@
   gap: clamp(12px, 1.6vw, 18px);
 }
 .edu-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.edu-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.edu-four { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .edu-card {
   position: relative;
@@ -35,10 +35,10 @@
   inset: -40% auto auto -20%;
   width: 70%;
   height: 80%;
-  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.22), transparent);
+  background: radial-gradient(closest-side, rgba(255, 106, 26, 0.22), transparent);
   pointer-events: none;
 }
-.edu-card:hover { border-color: rgba(194, 164, 255, 0.4); transform: translateY(-3px); }
+.edu-card:hover { border-color: rgba(255, 106, 26, 0.4); transform: translateY(-3px); }
 
 .edu-num {
   font-family: var(--font-display);

@@ -163,9 +163,9 @@ const LaptopClosed = () => {
       <div className="section-head" data-reveal>
         <p className="eyebrow">Off the clock</p>
         <h2 className="section-title" id="lc-title">
-          When the laptop's <em>closed.</em>
+          Outside <em>work.</em>
         </h2>
-        <p className="section-intro">Football, sneakers, mountains, Coco and a good drink.</p>
+        <p className="section-intro">Football, sneakers, trekking, cocktails and my dog, Coco.</p>
       </div>
       <div className="lc-cols">
         <div className="lc-col">{by("united", "cocktails").map((t) => <TileView key={t.id} t={t} />)}</div>

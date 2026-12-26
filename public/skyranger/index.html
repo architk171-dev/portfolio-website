@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archit in a cadet suit</title>
+<style>
+  * { box-sizing: border-box }
+  :root { color-scheme: dark; }
+  html, body { background: transparent; }
+  body { margin: 0; overflow: hidden; }
+  main { position: absolute; inset: auto 2% 0; aspect-ratio: 1; }
+  .portrait { width: 100%; display: block; mask-image: radial-gradient(ellipse 60% 78% at 50% 26%, black 69%, transparent 99%); }
+  canvas.portrait { position:absolute; inset:0; height:100%; pointer-events:none; }
+  .helmet { position: absolute; left: 16%; top: -4%; width: 68%; height: 70%; mix-blend-mode: screen; border-radius: 50%; mask-image: linear-gradient(black 78%,transparent); pointer-events: none; opacity: 0; transform: translateY(-8%); transition: opacity .45s,transform .45s; }
+  main:has(button[aria-pressed=true]) .helmet { opacity: 1; transform: none; }
+  button { position: absolute; left: 50%; top: 84.5%; transform: translate(-50%,-50%); width: max(44px,11%); aspect-ratio: 1; border-radius: 50%; border: 0; background: transparent; cursor: pointer; }
+  .helmet-label {
+    position: absolute; top: 50%; left: 100%; transform: translateY(-50%);
+    display: flex; align-items: center; white-space: nowrap;
+    padding: 6px 9px; border-radius: 12px;
+    background: #211929; color: #f3eaff;
+    font: 600 clamp(11px, 2.6vw, 14px)/1.2 system-ui, sans-serif;
+    box-shadow: inset 0 0 0 1px #c2a4ff75;
+  }
+  .helmet-label::before {
+    content: ""; position: absolute; right: 100%; width: 5px;
+    border-top: 1px solid #e1d1ff;
+  }
+  button:focus-visible { outline: 3px solid white; }
+  @media(prefers-reduced-motion:reduce){main,.helmet{transform:none;transition:none}}
+</style>
+<main>
+  <img class="portrait" src="archit-cadet.png" alt="Archit wearing a lavender and ivory cadet suit">
+  <canvas class="portrait" aria-hidden="true" hidden></canvas>
+  <img class="helmet" src="helmet.jpg" alt="">
+  <button type="button" title="Toggle helmet" aria-pressed="false"><span class="helmet-label">Helmet on</span></button>
+</main>
+<script>
+  const helmetSwitch = document.querySelector('button');
+  const label = helmetSwitch.querySelector('.helmet-label');
+  helmetSwitch.setAttribute('aria-label', 'Helmet');
+  helmetSwitch.onclick = () => {
+    const closed = helmetSwitch.getAttribute('aria-pressed') !== 'true';
+    helmetSwitch.setAttribute('aria-pressed', String(closed));
+    label.textContent = closed ? 'Helmet off' : 'Helmet on';
+  };
+</script>
+<script type="module" src="portrait.js"></script>
+</html>

@@ -17,7 +17,7 @@ const Contact = () => {
     <footer className="section contact-section" id="contact" aria-labelledby="contact-title">
       <div className="cta-card" data-reveal>
         <h2 className="cta-title" id="contact-title">
-          Let's build something <em>people love.</em>
+          Open to Founder's Office roles. <em>Let's talk.</em>
         </h2>
         <div className="cta-actions">
           <a className="cta-btn cta-primary" href={`mailto:${EMAIL}`}>

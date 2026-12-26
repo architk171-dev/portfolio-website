@@ -1,0 +1,29 @@
+body:has(.district-edition){overflow-y:auto}
+.district-edition{min-height:100svh;background:#fff7f0;color:#131316;padding:clamp(20px,5vw,76px);box-sizing:border-box;font-family:var(--font)}
+.district-edition header,.district-layout{max-width:1080px;margin:auto}
+.district-edition header,.district-filters{display:flex;justify-content:space-between;gap:10px}
+.district-edition a{color:#4812c6;text-decoration:underline}
+.district-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,6vw,90px);align-items:center;padding:8vh 0}
+.district-edition h1{font-size:clamp(3.2rem,7vw,6rem);line-height:.99;letter-spacing:-.055em;margin:.3em 0}
+.district-edition i{color:#ff6a1a}.district-edition p{line-height:1.6}
+.district-phone{padding:clamp(20px,3vw,40px);border:5px solid #18151e;border-radius:36px;background:white;box-shadow:0 18px 50px #29165622}
+.district-phone h2{font-size:2rem}.district-filters{flex-wrap:wrap;justify-content:start}
+.district-phone button{padding:12px 16px;border-radius:24px;border:1px solid #dedbe5;background:white;color:#201931;cursor:pointer}
+.district-phone button[aria-pressed=true],.district-phone .district-action{background:#ff6a1a;color:white}
+.district-ticket{margin:24px 0;padding:22px;background:#fff7f0;border-radius:16px}.district-ticket h3{font-size:1.6rem;margin:12px 0}
+@media(max-width:760px){.district-layout{grid-template-columns:1fr;padding:32px 0}}
+.district-edition{background:radial-gradient(ellipse at 85% 22%,#402954 0,transparent 56%),#15101a;color:#fff8ed;font-family:Arial,sans-serif}
+.district-edition header{border-bottom:1px solid #ffffff30;padding-bottom:18px;font-size:.85rem}
+.district-edition a,.district-edition i{color:#ffb38a}
+.district-intro p{max-width:40ch;color:#d6cbd9}
+.district-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px}
+.district-phone{padding:0;overflow:hidden;border:4px solid #493d50;background:#1f1924;color:#fff;box-shadow:0 28px 80px #0006}
+.district-apphead,.district-phone nav{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:#302337}
+.district-apphead b{font-size:1.45rem;letter-spacing:-.06em}.district-apphead span{font-size:.85rem;letter-spacing:0;color:#ffd2b5}
+.district-apphead img{width:36px;height:36px;object-fit:cover;border-radius:50%;background:#dcb4ec}
+.district-feed{padding:20px;min-height:355px}.district-feed h2{margin:4px 0 16px}.district-feed small{color:#dcb7e8}
+.district-phone .district-poster{position:relative;display:block;overflow:hidden;width:100%;height:182px;padding:0;border:0;border-radius:12px;text-align:left}
+.district-poster img{width:100%;height:100%;object-fit:cover}.district-poster span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:15px;color:white;background:linear-gradient(transparent,#140d18ef);font-size:.8rem}.district-poster strong{font-size:1.7rem}
+.district-phone .district-row{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;color:#fff;background:transparent;border:0;border-top:1px solid #514453;border-radius:0;padding:12px 0;text-decoration:none}.district-row strong{display:block;margin-top:4px}
+.district-phone nav{gap:4px;padding:8px}.district-phone nav button{background:transparent;color:#d5c6d9;border:0;flex:1;padding:7px 2px;font-size:.76rem}.district-phone nav span{display:block;font-size:1.2rem}.district-phone nav button[aria-pressed=true]{background:#553660;color:white}
+.district-phone select{display:block;width:100%;margin-top:6px;padding:9px;border-radius:8px}.district-ticket{background:#34283b}.district-phone button:focus-visible,.district-edition a:focus-visible{outline:3px solid #f6bf72;outline-offset:-3px}

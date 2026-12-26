@@ -8,14 +8,12 @@ const Loading = ({ percent }: { percent: number }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
 
-  if (percent >= 100) {
-    setTimeout(() => {
-      setLoaded(true);
-      setTimeout(() => {
-        setIsLoaded(true);
-      }, 1000);
-    }, 600);
-  }
+  useEffect(() => {
+    if (percent < 100) return;
+    const reveal = window.setTimeout(() => setLoaded(true), 600);
+    const finish = window.setTimeout(() => setIsLoaded(true), 1600);
+    return () => { window.clearTimeout(reveal); window.clearTimeout(finish); };
+  }, [percent]);
 
   useEffect(() => {
     import("./utils/initialFX").then((module) => {
@@ -60,9 +58,9 @@ const Loading = ({ percent }: { percent: number }) => {
       <div className="loading-screen">
         <div className="loading-marquee">
           <div className="loading-marquee-track">
-            <span>A Product Manager</span><span>A Product Builder</span>
-            <span>A Product Manager</span><span>A Product Builder</span>
-            <span>A Product Manager</span><span>A Product Builder</span>
+            <span>A Builder</span><span>An Operator</span>
+            <span>A Builder</span><span>An Operator</span>
+            <span>A Builder</span><span>An Operator</span>
           </div>
         </div>
         <div

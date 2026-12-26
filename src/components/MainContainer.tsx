@@ -2,7 +2,10 @@ import { useEffect } from "react";
 import About from "./About";
 import Career from "./Career";
 import CareerExplorer from "./CareerExplorer";
-import Dropshipping from "./Dropshipping";
+import VibeCheck from "./VibeCheck";
+import CurrentlyBuilding from "./CurrentlyBuilding";
+import { useScrollFX } from "./utils/useScrollFX";
+import { useSectionSnap } from "./utils/useSectionSnap";
 import Contact from "./Contact";
 import Cursor from "./Cursor";
 import HowIWork from "./HowIWork";
@@ -40,6 +43,8 @@ const useScrollReveal = () => {
 
 const MainContainer = () => {
   useScrollReveal();
+  useScrollFX();
+  useSectionSnap();
 
   useEffect(() => {
     const resizeHandler = () => {
@@ -62,14 +67,15 @@ const MainContainer = () => {
         <div id="smooth-content">
           <div className="container-main">
             <Landing />
+            <CurrentlyBuilding />
             <About />
             <WhatIDo />
             <CareerExplorer />
             <Career />
             <HowIWork />
             <ProductCases />
-            <Dropshipping />
-              <LaptopClosed />
+            <VibeCheck />
+            <LaptopClosed />
             {/* <TechStack /> */}
             <Contact />
           </div>

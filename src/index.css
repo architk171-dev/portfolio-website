@@ -1,25 +1,25 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Inter+Tight:ital,wght@0,400..700;1,400..700&display=swap");
 
 :root {
   /* Color */
-  --backgroundColor: #0b080c;
-  --bg: #0b080c;
-  --surface: #141018;
+  --backgroundColor: #0a0a0a;
+  --bg: #0a0a0a;
+  --surface: #0a0a0a;
   --surface-2: #1b1621;
   --border: rgba(236, 226, 255, 0.1);
   --border-strong: rgba(236, 226, 255, 0.2);
   --text: #f4f0f7;
   --text-muted: #bcb3c4;
   --text-subtle: #948a9e;
-  --accentColor: #c2a4ff;
-  --accent: #c2a4ff;
+  --accentColor: #ff6a1a;
+  --accent: #ff6a1a;
   --accent-strong: #a987ff;
-  --accent-soft: rgba(194, 164, 255, 0.12);
+  --accent-soft: rgba(255, 106, 26, 0.12);
 
   /* Type */
-  --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-mono: "Inter", system-ui, sans-serif; /* labels: small spaced capitals, no monospace */
   --fs-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
   --fs-h2: clamp(2rem, 1.5rem + 2vw, 3.25rem);
   --fs-h3: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
@@ -234,12 +234,12 @@ main {
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #150d22;
+  color: #0a0a0a;
 }
 .btn-primary:hover {
-  background: #d4bfff;
-  border-color: #d4bfff;
-  color: #150d22;
+  background: #ff6a1a;
+  border-color: #ff6a1a;
+  color: #0a0a0a;
 }
 .btn-icon {
   width: 48px;
@@ -304,12 +304,27 @@ main {
   padding: 10px 16px;
   border-radius: 8px;
   background: var(--accent);
-  color: #150d22;
+  color: #0a0a0a;
   font-weight: 600;
   transform: translateY(-150%);
   transition: transform 0.2s;
 }
 .skip-link:focus {
   transform: none;
-  color: #150d22;
+  color: #0a0a0a;
 }
+
+/* Scroll reveal (class added by useScrollFX; absent for reduced motion) */
+.fx-reveal .vc-metric {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.25s ease;
+}
+.fx-reveal .vc-metric.is-in {
+  opacity: 1;
+  transform: none;
+}
+.fx-reveal .vc-metric:nth-child(2) { transition-delay: 0.08s; }
+.fx-reveal .vc-metric:nth-child(3) { transition-delay: 0.16s; }
+.fx-reveal .vc-metric:nth-child(4) { transition-delay: 0.24s; }

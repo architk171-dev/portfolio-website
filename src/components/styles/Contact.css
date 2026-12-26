@@ -9,8 +9,8 @@
   border: 1px solid var(--border);
   border-radius: 32px;
   background:
-    radial-gradient(ellipse 70% 90% at 85% 0%, rgba(139, 92, 246, 0.38), transparent 62%),
-    radial-gradient(ellipse 50% 70% at 0% 100%, rgba(109, 40, 217, 0.22), transparent 60%),
+    radial-gradient(ellipse 70% 90% at 85% 0%, rgba(255, 106, 26, 0.38), transparent 62%),
+    radial-gradient(ellipse 50% 70% at 0% 100%, rgba(234, 88, 12, 0.22), transparent 60%),
     linear-gradient(135deg, rgba(27, 22, 33, 0.95), rgba(14, 10, 18, 0.95));
 }
 .cta-title {
@@ -41,8 +41,8 @@
   transition: background 0.2s, border-color 0.2s, gap 0.2s;
 }
 .cta-btn:hover { border-color: var(--accent); background: var(--accent-soft); gap: 14px; }
-.cta-primary { background: var(--accent); border-color: var(--accent); color: #150d22; }
-.cta-primary:hover { background: #d3bcff; border-color: #d3bcff; }
+.cta-primary { background: var(--accent); border-color: var(--accent); color: #0a0a0a; }
+.cta-primary:hover { background: #ff6a1a; border-color: #ff6a1a; }
 .cta-details {
   display: flex;
   flex-wrap: wrap;

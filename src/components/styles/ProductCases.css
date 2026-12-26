@@ -4,7 +4,7 @@
   aspect-ratio: 390 / 844;
   padding: 7px;
   border-radius: 30px;
-  background: #0b0912;
+  background: #0a0a0a;
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 28px 56px rgba(6, 3, 16, 0.6), inset 0 0 0 2px #1c1730;
 }
@@ -76,7 +76,7 @@
   will-change: transform;
 }
 .pc-card:hover {
-  border-color: rgba(194, 164, 255, 0.35);
+  border-color: rgba(255, 106, 26, 0.35);
 }
 .pc-num {
   position: absolute;
@@ -107,11 +107,11 @@
   height: clamp(360px, 40vw, 470px);
   border-radius: 22px;
   overflow: hidden;
-  background-color: #120c1d;
+  background-color: #0a0a0a;
   background-image:
     radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.5), transparent 55%),
-    radial-gradient(circle at 88% 92%, rgba(109, 40, 217, 0.4), transparent 50%);
+    radial-gradient(circle at 18% 12%, rgba(255, 106, 26, 0.5), transparent 55%),
+    radial-gradient(circle at 88% 92%, rgba(234, 88, 12, 0.4), transparent 50%);
   background-size: 18px 18px, auto, auto;
 }
 .pc-body {
@@ -133,7 +133,7 @@
 .pc-title em,
 .pc-h2 em,
 .pc-next em {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;

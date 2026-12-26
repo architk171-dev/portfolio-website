@@ -68,7 +68,7 @@
 }
 .tl-card:hover,
 .tl-card.is-open {
-  border-color: rgba(194, 164, 255, 0.4);
+  border-color: rgba(255, 106, 26, 0.4);
 }
 .tl-head {
   margin: 0;
@@ -111,7 +111,7 @@
   flex: none;
   padding: 6px 14px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  background: linear-gradient(135deg, #ff6a1a, #ff6a1a);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
@@ -184,7 +184,8 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  /* Two columns: 4 metrics make a clean 2x2, 2 metrics one row, 1 metric spans. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
   background: var(--border);
   border: 1px solid var(--border);
@@ -269,4 +270,8 @@
   .tl-badge {
     display: none;
   }
+}
+.tl-metrics li:only-child { grid-column: 1 / -1; }
+@media (max-width: 420px) {
+  .tl-metrics { grid-template-columns: 1fr; }
 }

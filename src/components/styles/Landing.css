@@ -93,15 +93,6 @@
   font-size: var(--fs-small);
   color: var(--text-subtle);
 }
-.hero-proof::before {
-  content: "Worked at";
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-subtle);
-  width: 100%;
-}
 .hero-proof span {
   color: var(--text-muted);
   font-weight: 500;
@@ -123,7 +114,7 @@
   position: absolute;
   inset: 8% -10% -6%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.55), rgba(109, 40, 217, 0.18) 60%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(255, 106, 26, 0.55), rgba(234, 88, 12, 0.18) 60%, transparent 100%);
   filter: blur(30px);
   transform: translate3d(calc(var(--px) * 24px), calc(var(--py) * 18px), 0) scale(calc(1 + (var(--px) * var(--px) + var(--py) * var(--py)) * 0.04));
   transition: transform 0.3s ease-out;
@@ -260,4 +251,21 @@
 @media (prefers-reduced-motion: reduce) {
   .landing-container { transform: none; opacity: 1; }
   .hero-portrait { transform: none; }
+}
+
+/* Hero entrance: staggered rise, off for reduced-motion users */
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero > * {
+  animation: heroRise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero > :nth-child(2) { animation-delay: 0.08s; }
+.hero > :nth-child(3) { animation-delay: 0.16s; }
+.hero > :nth-child(4) { animation-delay: 0.24s; }
+.hero > :nth-child(5) { animation-delay: 0.32s; }
+.hero-ctas .btn-primary:hover { box-shadow: 0 10px 30px rgba(255, 106, 26, 0.35); }
+@media (prefers-reduced-motion: reduce) {
+  .hero > * { animation: none; }
 }
